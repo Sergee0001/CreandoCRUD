@@ -1,6 +1,7 @@
 from tkinter import*
 from tkinter import messagebox
 import sqlite3
+import funciones_crud
 
 #-----------CREAMOS LA INTERFAZ ES  UN MENU 
 root= Tk()
@@ -9,17 +10,17 @@ root.config(menu=barra_menu,width=300,height=300)
 
 #---CONTENIDO DEL MENU(AUN NO SE AGREGA)
 ddbb_menu=Menu(barra_menu,tearoff=0)
-ddbb_menu.add_command(label="Conectar")
+ddbb_menu.add_command(label="Conectar",command=funciones_crud.coneccion_db)
 ddbb_menu.add_command(label="Salir")
 
 borrar_menu=Menu(barra_menu,tearoff=0)
 borrar_menu.add_command(label="Borrar Campos")
 
 crud_menu=Menu(barra_menu,tearoff=0)
-crud_menu.add_command(label="Crear")
-crud_menu.add_command(label="Leer")
-crud_menu.add_command(label="Actualizar")
-crud_menu.add_command(label="Borrar")
+crud_menu.add_command(label="Crear",command=funciones_crud.crear)
+crud_menu.add_command(label="Leer",command=funciones_crud.leer)
+crud_menu.add_command(label="Actualizar",command=funciones_crud.actualizar)
+crud_menu.add_command(label="Borrar",command=funciones_crud.borrar)
 
 ayuda_menu=Menu(barra_menu,tearoff=0)
 ayuda_menu.add_command(label="Licencia")
