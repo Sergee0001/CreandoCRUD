@@ -51,7 +51,7 @@ cuadro_id.grid(row=0,column=1,padx=10,pady=10)
 cuadro_nombre=Entry(mi_frame,textvariable=nombre)
 cuadro_nombre.grid(row=1,column=1,padx=10,pady=10)
 
-cuadro_password=Entry(mi_frame,textvariable=password,show="#")
+cuadro_password=Entry(mi_frame,textvariable=password,show="*")
 cuadro_password.grid(row=2,column=1,padx=10,pady=10)
 
 cuadro_apellido=Entry(mi_frame,textvariable=apellido)
