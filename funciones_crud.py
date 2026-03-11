@@ -1,5 +1,6 @@
 import sqlite3
 from tkinter import messagebox
+#------CONECCION CON LA BASE DE DATOS
 
 def coneccion_db() :
     mi_coneccion=sqlite3.connect("usuarios.db")
