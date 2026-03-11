@@ -7,34 +7,6 @@ import funciones_crud
 root= Tk()
 barra_menu=Menu(root)
 root.config(menu=barra_menu,width=300,height=300)
-
-#---CONTENIDO DEL MENU(AUN NO SE AGREGA)
-ddbb_menu=Menu(barra_menu,tearoff=0)
-ddbb_menu.add_command(label="Conectar",command=funciones_crud.coneccion_db)
-ddbb_menu.add_command(label="Salir")
-
-borrar_menu=Menu(barra_menu,tearoff=0)
-borrar_menu.add_command(label="Borrar Campos")
-
-crud_menu=Menu(barra_menu,tearoff=0)
-crud_menu.add_command(label="Crear",command=funciones_crud.crear)
-crud_menu.add_command(label="Leer",command=funciones_crud.leer)
-crud_menu.add_command(label="Actualizar",command=funciones_crud.actualizar)
-crud_menu.add_command(label="Borrar",command=funciones_crud.borrar)
-
-ayuda_menu=Menu(barra_menu,tearoff=0)
-ayuda_menu.add_command(label="Licencia")
-ayuda_menu.add_command(label="Acerca de ...")
-
-#--------AGREGAMOS EL CONTENIDO AL MENU 
-
-barra_menu.add_cascade(label="BBDD",menu=ddbb_menu)
-barra_menu.add_cascade(label="Borrar",menu=borrar_menu)
-barra_menu.add_cascade(label="CRUD",menu=crud_menu)
-barra_menu.add_cascade(label="ayuda",menu=ayuda_menu)
-
-#root.mainloop()
-
 #----COMIENZO DE LOS CAMPOS------
 
 mi_frame=Frame(root)
@@ -67,6 +39,32 @@ scroll_vert=Scrollbar(mi_frame,command=texto_comentario.yview)
 scroll_vert.grid(row=5,column=2,sticky="nsew")
 
 texto_comentario.config(yscrollcommand=scroll_vert.set)
+
+#---CONTENIDO DEL MENU(AUN NO SE AGREGA)
+ddbb_menu=Menu(barra_menu,tearoff=0)
+ddbb_menu.add_command(label="Conectar",command=funciones_crud.coneccion_db)
+ddbb_menu.add_command(label="Salir")
+
+crud_menu=Menu(barra_menu,tearoff=0)
+crud_menu.add_command(label="Crear",command=lambda:funciones_crud.crear(nombre.get(),password.get(),direccion.get(),apellido.get(),texto_comentario.get("1.0",END)))
+crud_menu.add_command(label="Leer",command=lambda:funciones_crud.leer(id.get(),nombre,password,apellido,direccion,texto_comentario))
+crud_menu.add_command(label="Actualizar",command=lambda:funciones_crud.actualizar(id.get(),nombre.get(),password.get(),apellido.get(),texto_comentario.get("1.0",END)))
+crud_menu.add_command(label="Borrar",command=lambda:funciones_crud.borrar(id.get()))
+
+borrar_menu=Menu(barra_menu,tearoff=0)
+borrar_menu.add_command(label="Borrar Campos")
+
+ayuda_menu=Menu(barra_menu,tearoff=0)
+ayuda_menu.add_command(label="Licencia")
+ayuda_menu.add_command(label="Acerca de ...")
+
+#--------AGREGAMOS EL CONTENIDO AL MENU 
+
+barra_menu.add_cascade(label="BBDD",menu=ddbb_menu)
+barra_menu.add_cascade(label="CRUD",menu=crud_menu)
+barra_menu.add_cascade(label="Borrar",menu=borrar_menu)
+barra_menu.add_cascade(label="ayuda",menu=ayuda_menu)
+
 
 #root.mainloop()
 
